@@ -1,24 +1,26 @@
 
-name: Ozon Error Hunter Test
+name: Ozon Error Hunter
 
 on:
   workflow_dispatch:
 
 jobs:
-  telegram-test:
+  scan:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
-      - name: Test Telegram
-        run: python bot.py
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run price scanner
+        run: python scanner.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
